@@ -221,6 +221,31 @@ Quando a janela abrir:
 
 ## 🐛 Solução de Problemas
 
+### **⚠️ ERRO: Rate Limiting do YouTube (COMUM)**
+```
+ERROR: [youtube] Video unavailable. This content isn't available, try again later.
+The current session has been rate-limited by YouTube...
+```
+
+**O que é?**
+O YouTube detectou muitas requisições em pouco tempo e bloqueou temporariamente seu IP.
+
+**✅ Solução Automática:**
+O app já inclui delays automáticos entre downloads:
+- 3 segundos de pausa entre vídeos
+- 1 segundo entre requisições
+- Isso previne a maioria dos bloqueios
+
+**✅ Se ainda ocorrer:**
+1. **Aguarde 30-60 minutos** antes de tentar novamente
+2. **Baixe playlists menores** (divida em partes)
+3. **Use VPN** para mudar seu IP (opcional)
+4. **Reinicie seu roteador** para obter novo IP
+
+**💡 Dica:** Para playlists muito grandes (100+ vídeos), divida em partes menores.
+
+---
+
 ### **Erro: "ffmpeg.exe não encontrado"**
 ✅ Certifique-se que `ffmpeg.exe` está na mesma pasta do `app.py`
 

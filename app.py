@@ -534,6 +534,10 @@ class App(ctk.CTk):
             'ignoreerrors': True,
             'quiet': True,
             'no_warnings': True,
+            # Proteção contra rate limiting do YouTube
+            'sleep_interval': 3,  # Pausa de 3 segundos entre downloads
+            'max_sleep_interval': 6,  # Pausa máxima de 6 segundos
+            'sleep_interval_requests': 1,  # Pausa de 1 segundo entre requisições
         }
 
         try:
