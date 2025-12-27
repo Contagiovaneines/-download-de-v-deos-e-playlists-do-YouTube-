@@ -1,0 +1,23 @@
+# YouTube Downloader - Pacotes para Download em 4K/8K
+
+# Core - Download de vídeos
+yt-dlp>=2024.12.23          # Versão mais recente com suporte a 4K/8K
+certifi>=2024.2.2           # Certificados SSL atualizados
+
+# Interface Gráfica
+customtkinter>=5.2.0        # Interface moderna
+
+# Compressão e Descompressão (ESSENCIAL para 4K)
+brotli>=1.1.0               # Descompressão Brotli (usado pelo YouTube em vídeos 4K)
+pycryptodomex>=3.19.0       # Criptografia para streams protegidos
+
+# Metadados e Processamento
+mutagen>=1.47.0             # Manipulação de metadados de áudio/vídeo
+Pillow>=10.2.0              # Processamento de thumbnails
+
+# Websockets (para alguns vídeos ao vivo/premium)
+websockets>=12.0            # Suporte a streams ao vivo
+
+# Opcional mas Recomendado
+requests>=2.31.0            # HTTP requests otimizados
+urllib3>=2.2.0              # Conexões HTTP/HTTPS

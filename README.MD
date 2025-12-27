@@ -1,12 +1,13 @@
-# 🎬 YouTube Downloader Pro 4K
+# 🎬 YouTube Pro Downloader 4K/8K
 
 <div align="center">
 
-**Aplicativo moderno e inteligente para download de vídeos e playlists do YouTube em máxima qualidade**
+**Aplicativo profissional para download de vídeos e playlists do YouTube em máxima qualidade**
 
 ![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey.svg)
+![Quality](https://img.shields.io/badge/Quality-4K%2F8K-red.svg)
 
 </div>
 
@@ -15,33 +16,30 @@
 ## ✨ Funcionalidades
 
 ### 🎯 **Recursos Principais**
-- ✅ **Download em 4K/8K** - Máxima qualidade disponível (vídeo + áudio)
-- ✅ **Playlists Completas** - Baixa playlists inteiras automaticamente
-- ✅ **Detecção Automática** - Identifica se é vídeo único ou playlist
-- ✅ **Modal Inteligente** - Ao colar link, pergunta se quer iniciar ou mudar pasta
-- ✅ **Cancelamento** - Pare downloads a qualquer momento
-- ✅ **Interface Responsiva** - Janela redimensionável e adaptável
+- ✅ **Download em 4K/8K** - Máxima qualidade disponível com FFmpeg
+- ✅ **Playlists Completas** - Download sequencial com delay inteligente
+- ✅ **Detecção Automática** - Modal ao colar link do YouTube
+- ✅ **Retomada Inteligente** - Pula vídeos já baixados automaticamente
+- ✅ **Delay Adaptativo** - Previne bloqueio do YouTube (30s-3min)
+- ✅ **Interface Moderna** - Design cyber-professional responsivo
 
-### � **Estatísticas em Tempo Real**
-- **Porcentagem** - Progresso do download atual (0-100%)
-- **Vídeos Baixados** - Quantos já foram concluídos
-- **Vídeos Restantes** - Quantos faltam para terminar
-- **Velocidade** - Taxa de download em tempo real
+### 📊 **Monitoramento em Tempo Real**
+- **Progresso Individual** - Cada vídeo com barra própria
+- **Velocidade de Download** - MB/s em tempo real
+- **ETA Preciso** - Tempo estimado para conclusão
+- **Estatísticas** - Vídeos baixados/total
+- **Console de Log** - Informações detalhadas do sistema
 
-### ⏱️ **Rastreamento de Tempo**
-- **Tempo Iniciado** - Hora exata que começou (HH:MM:SS)
-- **Tempo Decorrido** - Quanto tempo já passou
-- **Tempo Restante (ETA)** - Estimativa para conclusão
-
-### 🎨 **Interface Moderna**
-- Design dark mode premium com gradientes
-- Cores vibrantes e ícones emoji
+### 🎨 **Interface Premium**
+- Design dark mode com paleta cyber-professional
+- Cards organizados com informações detalhadas
+- Badges de status em tempo real
+- Fila visual de downloads
 - Animações suaves e feedback visual
-- Organização clara em painéis dedicados
 
 ---
 
-## 📋 Pré-requisitos
+## 📋 Requisitos
 
 ### 1️⃣ **Python 3.8 ou superior**
 Verifique se o Python está instalado:
@@ -49,36 +47,77 @@ Verifique se o Python está instalado:
 python --version
 ```
 
-### 2️⃣ **Instalar Dependências**
-Execute no terminal:
+Se não tiver, baixe em: [python.org](https://www.python.org/downloads/)
+
+### 2️⃣ **Pacotes Python**
+
+Execute no terminal (na pasta do projeto):
 ```bash
-pip install yt-dlp customtkinter packaging
+pip install -r requirements.txt
 ```
 
-**Bibliotecas necessárias:**
-- `yt-dlp` - Engine de download do YouTube
+**Pacotes instalados automaticamente:**
+- `yt-dlp` - Engine de download do YouTube (versão mais recente)
 - `customtkinter` - Interface gráfica moderna
-- `packaging` - Gerenciamento de versões
+- `brotli` - **CRÍTICO** para descompressão de vídeos 4K
+- `pycryptodomex` - Descriptografia de streams protegidos
+- `mutagen` - Manipulação de metadados de vídeo/áudio
+- `Pillow` - Processamento de thumbnails
+- `websockets` - Suporte a streams ao vivo
+- `requests` - HTTP requests otimizados
+- `urllib3` - Conexões HTTP/HTTPS
+- `certifi` - Certificados SSL atualizados
 
-### 3️⃣ **FFmpeg (Essencial para Alta Qualidade)**
+### 3️⃣ **FFmpeg (OBRIGATÓRIO para 4K)**
 
-O FFmpeg é **obrigatório** para baixar vídeos em 1080p, 4K ou superior com áudio.
+O FFmpeg é **essencial** para fazer o merge de vídeo + áudio em alta qualidade.
 
-#### **Instalação Rápida:**
+#### **📥 Como Instalar o FFmpeg:**
 
-1. Acesse: [gyan.dev/ffmpeg/builds](https://www.gyan.dev/ffmpeg/builds/)
-2. Na seção **"release builds"**, baixe: **`ffmpeg-release-essentials.zip`**
-3. Extraia o arquivo `.zip`
-4. Navegue até: `ffmpeg-xxx-essentials_build/bin/`
-5. Copie o arquivo **`ffmpeg.exe`**
-6. Cole na **mesma pasta** onde está o `app.py`
+1. **Acesse:** [https://www.gyan.dev/ffmpeg/builds/](https://www.gyan.dev/ffmpeg/builds/)
 
-**Estrutura final da pasta:**
+2. **Localize** a seção **"release builds"**
+
+3. **Baixe** o arquivo que aparece escrito:
+   ```
+   ffmpeg-release-essentials.zip (~101 MB)
+   ```
+
+4. **Extraia** o arquivo `.zip` baixado
+
+5. **Navegue** até a pasta extraída:
+   ```
+   ffmpeg-X.X.X-essentials_build/bin/
+   ```
+
+6. **Copie** o arquivo `ffmpeg.exe`
+
+7. **Cole** na **mesma pasta** onde está o `app.py`
+
+#### **✅ Estrutura Final da Pasta:**
 ```
 📁 Nova pasta/
 ├── 📄 app.py
-├── 📄 ffmpeg.exe
+├── 📄 ffmpeg.exe                    ← IMPORTANTE!
+├── 📄 requirements.txt
+├── 📄 check_packages.py
 └── 📄 README.MD
+```
+
+#### **🔍 Verificar Instalação:**
+Execute para confirmar que tudo está correto:
+```bash
+python check_packages.py
+```
+
+Você deve ver:
+```
+[OK] yt-dlp
+[OK] customtkinter
+[OK] brotli
+[OK] pycryptodomex
+...
+[OK] FFmpeg encontrado: ffmpeg.exe
 ```
 
 ---
@@ -86,203 +125,229 @@ O FFmpeg é **obrigatório** para baixar vídeos em 1080p, 4K ou superior com á
 ## 🚀 Como Usar
 
 ### **Passo 1: Executar o Aplicativo**
-Abra o terminal na pasta do projeto e execute:
 ```bash
 python app.py
 ```
 
-### **Passo 2: Interface Automática**
-Quando a janela abrir:
-
-1. **Cole um link do YouTube** no campo de texto
-2. **Modal aparece automaticamente** com 3 opções:
-   - ⬇️ **Iniciar Agora** - Começa o download imediatamente
-   - 📁 **Mudar Pasta** - Escolhe onde salvar e volta ao modal
+### **Passo 2: Colar Link do YouTube**
+1. Copie um link do YouTube (vídeo ou playlist)
+2. Cole no campo de entrada do app
+3. **Modal aparece automaticamente** com opções:
+   - 📁 **Mudar Pasta** - Escolhe onde salvar
+   - ⬇️ **Iniciar Agora** - Começa o download
    - ❌ **Cancelar** - Fecha o modal
 
-3. **Acompanhe o progresso** em tempo real:
-   - Barra de progresso animada
-   - Estatísticas de vídeos (baixados/restantes)
-   - Tempos (iniciado/decorrido/restante)
-   - Velocidade de download
+### **Passo 3: Selecionar Qualidade**
+Escolha a qualidade desejada:
+- **Melhor (4K)** - Máxima qualidade disponível (até 8K)
+- **1080p, 720p, 480p, 360p, 240p** - Resoluções específicas
+- **Áudio apenas** - Extrai apenas o áudio (MP3)
 
-4. **Cancele se necessário** - Clique no botão vermelho "❌ CANCELAR"
+### **Passo 4: Acompanhar Progresso**
+- Veja cada vídeo na fila com:
+  - Barra de progresso individual
+  - Velocidade de download (MB/s)
+  - Tamanho (baixado/total)
+  - ETA (tempo restante)
+- Contador de vídeos baixados/total
+- Tempo decorrido
+- Console com logs do sistema
 
-### **Exemplo de Uso:**
-```
-1. Cole: https://www.youtube.com/watch?v=dQw4w9WgXcQ
-2. Modal aparece → Clique "Iniciar Agora"
-3. Aguarde o download completar
-4. Arquivo salvo em: [Pasta Escolhida]/Nome do Vídeo.mkv
-```
-
----
-
-## 📸 Capturas de Tela
-
-### **Tela Principal**
-```
-┌─────────────────────────────────────────┐
-│   🎬 YouTube Downloader Pro (Header)    │
-├─────────────────────────────────────────┤
-│  Link do Vídeo/Playlist:                │
-│  [Cole o link do YouTube aqui...]       │
-│                                         │
-│  📁 Escolher Pasta  📂 C:/Downloads     │
-│                                         │
-│  ┌───────────────────────────────────┐ │
-│  │  📊 Estatísticas                  │ │
-│  │  Progresso:  Baixados:  Restantes:│ │
-│  │     75%         3          2      │ │
-│  └───────────────────────────────────┘ │
-│                                         │
-│  ┌───────────────────────────────────┐ │
-│  │  ⏱️ Tempo                          │ │
-│  │  Iniciado:  Decorrido:  Restante: │ │
-│  │  20:30:15   00:05:23    00:02:10  │ │
-│  └───────────────────────────────────┘ │
-│                                         │
-│  [████████████░░░░░░░] 75%             │
-│  ⬇️ Baixando vídeo 4/5 | Vel: 5.2MB/s  │
-│                                         │
-│  [⬇️ INICIAR DOWNLOAD] [❌ CANCELAR]    │
-└─────────────────────────────────────────┘
-```
-
-### **Modal de Confirmação**
-```
-┌──────────────────────────────┐
-│   Iniciar Download?          │
-├──────────────────────────────┤
-│                              │
-│           🎬                 │
-│                              │
-│  Link do YouTube detectado!  │
-│                              │
-│ Deseja iniciar o download    │
-│         agora?               │
-│                              │
-│  [📁 Mudar Pasta]            │
-│  [⬇️ Iniciar Agora]          │
-│  [❌ Cancelar]               │
-│                              │
-└──────────────────────────────┘
-```
+### **Passo 5: Aguardar Conclusão**
+- O app baixa vídeos **sequencialmente**
+- Delay automático entre vídeos (previne bloqueio)
+- Vídeos já baixados são **pulados automaticamente**
+- Ao finalizar, todos os arquivos estarão na pasta escolhida
 
 ---
 
-## 🎯 Funcionalidades Detalhadas
+## 📊 Fluxograma de Funcionamento
 
-### **1. Detecção Automática de URL**
-- Detecta quando você cola um link do YouTube
-- Valida se é uma URL válida
-- Mostra modal automaticamente
-- Não interrompe downloads em andamento
+```mermaid
+flowchart TD
+    A[🚀 Iniciar App] --> B[👤 Usuário Cola Link]
+    B --> C{Link Válido?}
+    C -->|Não| B
+    C -->|Sim| D[📋 Modal de Confirmação]
+    
+    D --> E{Escolha do Usuário}
+    E -->|Mudar Pasta| F[📁 Selecionar Pasta]
+    F --> D
+    E -->|Cancelar| B
+    E -->|Iniciar| G[🔍 Analisar URL]
+    
+    G --> H{Tipo de Conteúdo?}
+    H -->|Vídeo Único| I[📝 Criar Item na Fila]
+    H -->|Playlist| J[📝 Criar Lista de Vídeos]
+    
+    J --> K[🔍 Verificar Vídeos Já Baixados]
+    I --> K
+    
+    K --> L[⏱️ Iniciar Timer]
+    L --> M[📥 Download Sequencial]
+    
+    M --> N{Vídeo Existe?}
+    N -->|Sim| O[⏭️ Pular Vídeo]
+    N -->|Não| P[⬇️ Baixar Vídeo]
+    
+    P --> Q[🎬 FFmpeg: Merge Vídeo+Áudio]
+    Q --> R[✅ Marcar como Concluído]
+    O --> R
+    
+    R --> S{Mais Vídeos?}
+    S -->|Sim| T[⏱️ Delay Adaptativo]
+    T --> U[⏳ Countdown 30s-3min]
+    U --> M
+    
+    S -->|Não| V[🎉 Todos Concluídos!]
+    V --> B
+    
+    style A fill:#10b981
+    style V fill:#10b981
+    style P fill:#06b6d4
+    style Q fill:#f43f5e
+    style D fill:#fbbf24
+```
 
-### **2. Organização Inteligente**
-- **Vídeo único**: Salvo diretamente na pasta escolhida
-- **Playlist**: Cria subpasta com nome da playlist
-- Formato: `[Pasta]/[Nome da Playlist]/[Nome do Vídeo].mkv`
-
-### **3. Qualidade Máxima**
-- Baixa melhor vídeo disponível (até 8K)
-- Baixa melhor áudio disponível
-- FFmpeg junta vídeo + áudio automaticamente
-- Formato final: MKV (alta compatibilidade)
-
-### **4. Controle Total**
-- Pause/cancele downloads
-- Escolha pasta de destino
-- Redimensione a janela
-- Feche com ESC (modal)
+### **Legenda do Fluxograma:**
+- 🟢 **Verde** - Início/Fim
+- 🔵 **Azul** - Download ativo
+- 🔴 **Vermelho** - Processamento FFmpeg
+- 🟡 **Amarelo** - Interação do usuário
 
 ---
 
-## ⚙️ Configurações Técnicas
+## 🎯 Funcionalidades Avançadas
 
-### **Formato de Download**
+### **1. Delay Adaptativo Anti-Bloqueio**
+O app calcula automaticamente o delay entre vídeos baseado no tamanho da playlist:
+
+| Tamanho da Playlist | Delay entre Vídeos |
+|---------------------|-------------------|
+| ≤ 20 vídeos         | 30 segundos       |
+| 21-50 vídeos        | 45 segundos       |
+| 51-100 vídeos       | 60 segundos       |
+| 101-500 vídeos      | 90 segundos       |
+| 501-1000 vídeos     | 120 segundos      |
+| 1000+ vídeos        | 180 segundos      |
+
+### **2. Retomada Inteligente**
+- Antes de baixar, verifica se o arquivo já existe
+- Pula automaticamente vídeos já baixados
+- Mostra quantos vídeos foram pulados
+- Continua do ponto onde parou
+
+### **3. Formato de Download Otimizado**
 ```python
-'format': 'bestvideo+bestaudio/best'
-'merge_output_format': 'mkv'
+# Modo "Melhor (4K)":
+format = 'bestvideo[height>=2160]+bestaudio/bestvideo[height>=1440]+bestaudio/bestvideo+bestaudio/best'
 ```
 
-### **Padrão de Nomenclatura**
-```python
-'outtmpl': '{pasta}/%(playlist_title)s/%(title)s.%(ext)s'
-```
+**Prioridade:**
+1. Vídeo ≥ 2160p (4K) + melhor áudio
+2. Vídeo ≥ 1440p (2K) + melhor áudio
+3. Melhor vídeo + melhor áudio
+4. Melhor qualidade combinada
 
-### **Recursos Avançados**
-- Threading para não travar interface
-- Progress hooks para atualização em tempo real
-- Tratamento de erros robusto
-- Ignorar vídeos com erro em playlists
+### **4. Organização de Arquivos**
+- **Vídeo único:** `[Pasta]/Nome do Vídeo.mkv`
+- **Playlist:** `[Pasta]/Nome do Vídeo.mkv` (todos na mesma pasta)
+- Formato padrão: **MKV** (alta compatibilidade)
 
 ---
 
 ## 🐛 Solução de Problemas
 
-### **⚠️ ERRO: Rate Limiting do YouTube (COMUM)**
+### **❌ Erro: "FFmpeg não encontrado"**
+**Solução:**
+1. Verifique se `ffmpeg.exe` está na mesma pasta do `app.py`
+2. Execute `python check_packages.py` para confirmar
+3. Se necessário, baixe novamente em: [gyan.dev/ffmpeg/builds](https://www.gyan.dev/ffmpeg/builds/)
+
+### **❌ Erro: "Pacotes não instalados"**
+**Solução:**
+```bash
+pip install -r requirements.txt --upgrade
 ```
-ERROR: [youtube] Video unavailable. This content isn't available, try again later.
-The current session has been rate-limited by YouTube...
-```
 
-**O que é?**
-O YouTube detectou muitas requisições em pouco tempo e bloqueou temporariamente seu IP.
+### **❌ Erro: "Rate Limiting" (YouTube bloqueou)**
+**O que é:** YouTube detectou muitas requisições e bloqueou temporariamente.
 
-**✅ Solução Automática:**
-O app já inclui delays automáticos entre downloads:
-- 3 segundos de pausa entre vídeos
-- 1 segundo entre requisições
-- Isso previne a maioria dos bloqueios
+**Soluções:**
+1. ✅ **Aguarde 30-60 minutos** antes de tentar novamente
+2. ✅ **Use delays maiores** (o app já faz isso automaticamente)
+3. ✅ **Divida playlists grandes** em partes menores
+4. ✅ **Reinicie seu roteador** para obter novo IP
 
-**✅ Se ainda ocorrer:**
-1. **Aguarde 30-60 minutos** antes de tentar novamente
-2. **Baixe playlists menores** (divida em partes)
-3. **Use VPN** para mudar seu IP (opcional)
-4. **Reinicie seu roteador** para obter novo IP
+### **❌ Vídeo sem áudio ou baixa qualidade**
+**Soluções:**
+1. ✅ Confirme que `ffmpeg.exe` está presente
+2. ✅ Verifique se o vídeo tem 4K disponível no YouTube
+3. ✅ Execute `python check_packages.py` para verificar pacotes
 
-**💡 Dica:** Para playlists muito grandes (100+ vídeos), divida em partes menores.
+### **❌ Download muito lento**
+**Soluções:**
+1. ✅ Verifique sua conexão com a internet
+2. ✅ YouTube pode limitar velocidade em horários de pico
+3. ✅ Tente em outro horário
+
+### **❌ Modal não aparece ao colar link**
+**Soluções:**
+1. ✅ Certifique-se que é um link válido do YouTube
+2. ✅ Não cole durante um download ativo
+3. ✅ Feche e abra o app novamente
 
 ---
 
-### **Erro: "ffmpeg.exe não encontrado"**
-✅ Certifique-se que `ffmpeg.exe` está na mesma pasta do `app.py`
+## ⚙️ Configurações Técnicas
 
-### **Erro: "Nenhum módulo chamado 'customtkinter'"**
-✅ Execute: `pip install customtkinter`
+### **Timeouts e Retries**
+```python
+'socket_timeout': 300,      # 5 minutos
+'retries': 10,              # 10 tentativas
+'fragment_retries': 10,     # Retry de fragmentos
+```
 
-### **Erro: "Nenhum módulo chamado 'yt_dlp'"**
-✅ Execute: `pip install yt-dlp`
+### **Anti-Rate Limit**
+```python
+'sleep_interval': 5,                # 5s entre requisições
+'max_sleep_interval': 10,           # Máximo 10s
+'sleep_interval_requests': 2,       # 2s entre requests
+```
 
-### **Download muito lento**
-✅ Verifique sua conexão com a internet
-✅ YouTube pode limitar velocidade em horários de pico
-
-### **Vídeo sem áudio ou baixa qualidade**
-✅ Confirme que `ffmpeg.exe` está presente
-✅ Alguns vídeos podem não ter 4K disponível
-
-### **Modal não aparece ao colar link**
-✅ Certifique-se que é um link válido do YouTube
-✅ Não cole durante um download ativo
+### **Headers Otimizados**
+```python
+'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ...'
+'Accept-Language': 'pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7'
+```
 
 ---
 
 ## 📝 Notas Importantes
 
-- ⚠️ **Respeite direitos autorais** - Use apenas para conteúdo que você tem permissão
-- ⚠️ **Termos do YouTube** - Leia os Termos de Serviço do YouTube
-- ⚠️ **Uso pessoal** - Este projeto é para fins educacionais
+- ⚠️ **Respeite direitos autorais** - Use apenas para conteúdo permitido
+- ⚠️ **Termos do YouTube** - Leia os Termos de Serviço
+- ⚠️ **Uso pessoal** - Projeto para fins educacionais
 - ⚠️ **FFmpeg obrigatório** - Sem ele, qualidade será limitada
+- ⚠️ **Nem todos os vídeos têm 4K** - Vídeos antigos podem ter máximo 1080p
 
 ---
 
-## 🔄 Atualizações
+## 🔄 Manutenção
 
-Para manter o `yt-dlp` atualizado (recomendado):
+### **Atualizar yt-dlp (Recomendado mensalmente):**
 ```bash
 pip install --upgrade yt-dlp
+```
+
+### **Atualizar todos os pacotes:**
+```bash
+pip install -r requirements.txt --upgrade
+```
+
+### **Verificar versões:**
+```bash
+python check_packages.py
 ```
 
 ---
@@ -305,17 +370,26 @@ Sinta-se à vontade para:
 
 ## 📞 Suporte
 
-Se encontrar problemas:
-1. Verifique se todas as dependências estão instaladas
-2. Confirme que `ffmpeg.exe` está na pasta correta
-3. Teste com um vídeo simples primeiro
-4. Verifique sua conexão com a internet
+**Checklist de Verificação:**
+1. ✅ Python 3.8+ instalado
+2. ✅ Todos os pacotes instalados (`pip install -r requirements.txt`)
+3. ✅ FFmpeg.exe na pasta do projeto
+4. ✅ Link do YouTube válido
+5. ✅ Conexão com internet estável
+
+**Teste Básico:**
+1. Execute `python check_packages.py`
+2. Verifique se todos mostram `[OK]`
+3. Teste com um vídeo único primeiro
+4. Depois teste com playlist pequena (2-3 vídeos)
 
 ---
 
 <div align="center">
 
-**Desenvolvido com ❤️ usando Python e CustomTkinter**
+**Desenvolvido com ❤️ usando Python, CustomTkinter e FFmpeg**
+
+🎬 **Aproveite seus downloads em 4K/8K!**
 
 ⭐ Se este projeto foi útil, considere dar uma estrela!
 
